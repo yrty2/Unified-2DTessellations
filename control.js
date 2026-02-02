@@ -1,0 +1,90 @@
+const keys={
+    w:false,
+    a:false,
+    s:false,
+    d:false,
+    pointer:false
+};
+function keyframe(){
+    let mv=[0,0,0];
+    if(keys.w){
+        mv[2]++;
+    }
+    if(keys.a){
+        mv[0]--;
+    }
+    if(keys.s){
+        mv[2]--;
+    }
+    if(keys.d){
+        mv[0]++;
+    }
+    if(keys.shiftl){
+        mv[1]--;
+    }
+    if(keys.space){
+        mv[1]++;
+    }
+    const s=vectorlength(mv);
+    if(s>0){
+    }
+    requestAnimationFrame(keyframe);
+}
+keyframe();
+window.addEventListener("keydown",e=>{
+    if(e.code=="KeyW"){
+        keys.w=true;
+    }
+    if(e.code=="KeyA"){
+        keys.a=true;
+    }
+    if(e.code=="KeyS"){
+        keys.s=true;
+    }
+    if(e.code=="KeyD"){
+        keys.d=true;
+    }
+    if(e.code=="Space"){
+        keys.space=true;
+    }
+    if(e.code=="ShiftLeft"){
+        keys.shiftl=true;
+    }
+});
+window.addEventListener("keyup",e=>{
+    if(e.code=="KeyW"){
+        keys.w=false;
+    }
+    if(e.code=="KeyA"){
+        keys.a=false;
+    }
+    if(e.code=="KeyS"){
+        keys.s=false;
+    }
+    if(e.code=="KeyD"){
+        keys.d=false;
+    }
+    if(e.code=="Space"){
+        keys.space=false;
+    }
+    if(e.code=="ShiftLeft"){
+        keys.shiftl=false;
+    }
+});
+canvas.addEventListener("pointerdown",e=>{
+    keys.pointer=true;
+});
+canvas.addEventListener("pointerup",e=>{
+    keys.pointer=false;
+});
+canvas.addEventListener("pointermove",e=>{
+    const dv=vectormul([e.movementX,e.movementY],1.5/ev.scaler);
+    if(keys.pointer){
+        for(const o of obj){
+            for(let k=0; k<o.vertex.length; ++k){
+                let v=o.vertex[k];
+                o.vertex[k]=ev.geo.translate(v,dv);
+            }
+        }
+    }
+});
